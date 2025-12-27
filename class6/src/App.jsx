@@ -1,31 +1,22 @@
-import { useState } from "react"
+import React from 'react'
+import { useState } from 'react'
 
 const App = () => {
-  
-  const [num, setNum] = useState(10)
-  let btnIncress = () => {
-    setNum(num+1)
-  }
-  let btnDecress = () => {
-    setNum(num-1)
-  }
-  let btnIncressBy5 = () => {
-    setNum(num+5)
+  const [marks, setMarks] = useState([70,20,80,60,33,19,40,25,29])
+  const gressMarks = ()=>{
+    const gressMarksArray = marks.map(elm=>{
+      return elm+5
+    })
+    setMarks(gressMarksArray)
   }
   return (
-
-
-
     <div>
-      <h1 className="text-5xl  w-fit p-8 rounded-2xl">{num}</h1>
-      <button className="px-2 py-3 bg-blue-100 m-1 rounded cursor-pointer"
-        onClick={btnIncress}>
-          incress
-      </button>
-      <button className="px-2 py-3 bg-blue-200 m-1 rounded cursor-pointer"
-      onClick={btnDecress}>decress</button>
-      <button className="px-2 py-3 bg-blue-300 m-1 rounded cursor-pointer"
-      onClick={btnIncressBy5}>incress by 5</button>
+      {marks.map((elm)=>{
+        return <h1>Marks: {elm} {elm>33? "pass" : "fail"}</h1>
+      })}
+
+      <button className='px-[20px] py-[10px] bg-blue-500 text-white rounded mt-2' 
+      onClick={gressMarks}>Give them gress</button>
     </div>
   )
 }
